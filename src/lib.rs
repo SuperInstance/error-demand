@@ -24,8 +24,7 @@ use std::fs;
 use std::path::Path;
 
 /// Observe tape SHA-256 used by the sitting rematch.
-pub const OBSERVE_SHA256: &str =
-    "02d13650a3bd5393a560970db3747b5033c93e7f68f4d7814ba8eae5650e4008";
+pub const OBSERVE_SHA256: &str = "02d13650a3bd5393a560970db3747b5033c93e7f68f4d7814ba8eae5650e4008";
 /// Records on the observe tape.
 pub const TAPE_RECORDS: usize = 20736;
 /// Bytes per observe record.
@@ -274,9 +273,9 @@ pub fn parse_observe(bytes: &[u8]) -> Result<Vec<Rec>, DemandError> {
     for i in 0..TAPE_RECORDS {
         let o = i * RECORD_BYTES;
         let mut f = [0f64; 4];
-        for k in 0..4 {
+        for (k, value) in f.iter_mut().enumerate() {
             let b = o + 8 + k * 8;
-            f[k] = f64::from_bits(u64::from_le_bytes(bytes[b..b + 8].try_into().unwrap()));
+            *value = f64::from_bits(u64::from_le_bytes(bytes[b..b + 8].try_into().unwrap()));
         }
         out.push(Rec {
             x: f[0],
